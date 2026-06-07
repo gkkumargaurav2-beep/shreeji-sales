@@ -1,0 +1,53 @@
+import type { Client, Lead, Meeting, Quotation, Order, SalesRep, FollowUp } from '../types'
+
+export const clients: Client[] = [
+  { id: '1', code: 'SHD-001', name: 'Rajesh Furnishings Pvt Ltd', contactPerson: 'Rajesh Mehta', phone: '9876543210', email: 'rajesh@rajeshfurnishings.com', city: 'Mumbai', state: 'Maharashtra', segment: 'Retail Chain', totalBusiness: 485000, createdAt: '2024-01-15', tags: ['VIP', 'Repeat'] },
+  { id: '2', code: 'SHD-002', name: 'Comfort Home Store', contactPerson: 'Priya Sharma', phone: '9123456780', email: 'priya@comforthome.in', city: 'Pune', state: 'Maharashtra', segment: 'Boutique Retail', totalBusiness: 210000, createdAt: '2024-02-20', tags: ['New'] },
+  { id: '3', code: 'SHD-003', name: 'HomeCraft Interiors', contactPerson: 'Amit Patel', phone: '9988776655', email: 'amit@homecraft.com', city: 'Ahmedabad', state: 'Gujarat', segment: 'Interior Designer', totalBusiness: 340000, createdAt: '2024-01-05', tags: ['VIP'] },
+  { id: '4', code: 'SHD-004', name: 'Elegant Living Co.', contactPerson: 'Sunita Joshi', phone: '9765432100', email: 'sunita@elegantliving.in', city: 'Surat', state: 'Gujarat', segment: 'Online Retailer', totalBusiness: 95000, createdAt: '2024-03-10', tags: [] },
+  { id: '5', code: 'SHD-005', name: 'Modern Nest', contactPerson: 'Vikram Singh', phone: '9845001234', email: 'vikram@modernnest.com', city: 'Bangalore', state: 'Karnataka', segment: 'Retail Chain', totalBusiness: 560000, createdAt: '2023-11-20', tags: ['VIP', 'Repeat'] },
+  { id: '6', code: 'SHD-006', name: 'Decor Palace', contactPerson: 'Neha Gupta', phone: '9001234567', email: 'neha@decorpalace.in', city: 'Delhi', state: 'Delhi', segment: 'Boutique Retail', totalBusiness: 178000, createdAt: '2024-04-01', tags: ['Prospect'] },
+]
+
+export const leads: Lead[] = [
+  { id: 'L001', clientCode: 'SHD-001', clientName: 'Rajesh Furnishings Pvt Ltd', title: 'Summer Bedsheet Collection 2025', stage: 'Proposal', priority: 'High', assignedTo: 'Arjun Desai', source: 'Direct Visit', value: 125000, expectedClosureDate: '2025-07-15', createdAt: '2025-06-01', lastActivity: '2025-06-05', notes: 'Client interested in 300TC cotton range' },
+  { id: 'L002', clientCode: 'SHD-003', clientName: 'HomeCraft Interiors', title: 'Luxury Curtain Series B2B', stage: 'Negotiation', priority: 'High', assignedTo: 'Priti Shah', source: 'Exhibition', value: 85000, expectedClosureDate: '2025-06-20', createdAt: '2025-05-20', lastActivity: '2025-06-06', notes: 'Discount requested on bulk order' },
+  { id: 'L003', clientCode: 'SHD-005', clientName: 'Modern Nest', title: 'Bath Linen Reorder Q3', stage: 'Won', priority: 'Medium', assignedTo: 'Arjun Desai', source: 'Repeat Order', value: 220000, expectedClosureDate: '2025-06-01', createdAt: '2025-05-10', lastActivity: '2025-06-03', notes: 'Order confirmed, dispatching 15 Jun' },
+  { id: 'L004', clientCode: 'SHD-002', clientName: 'Comfort Home Store', title: 'Cushion Cover New Range', stage: 'Qualified', priority: 'Medium', assignedTo: 'Rahul Verma', source: 'WhatsApp', value: 45000, expectedClosureDate: '2025-07-30', createdAt: '2025-06-03', lastActivity: '2025-06-07', notes: 'Catalogue shared, awaiting feedback' },
+  { id: 'L005', clientCode: 'SHD-006', clientName: 'Decor Palace', title: 'Initial Meeting - Full Range', stage: 'New', priority: 'Low', assignedTo: 'Priti Shah', source: 'Cold Call', value: 60000, expectedClosureDate: '2025-08-15', createdAt: '2025-06-07', lastActivity: '2025-06-07', notes: 'First contact, scheduled demo visit' },
+  { id: 'L006', clientCode: 'SHD-004', clientName: 'Elegant Living Co.', title: 'Table Linen Corporate Order', stage: 'Contacted', priority: 'Low', assignedTo: 'Rahul Verma', source: 'Instagram', value: 32000, expectedClosureDate: '2025-08-01', createdAt: '2025-06-05', lastActivity: '2025-06-06', notes: 'Online inquiry, following up' },
+  { id: 'L007', clientCode: 'SHD-003', clientName: 'HomeCraft Interiors', title: 'Dohar & Quilt Combo Pack', stage: 'Lost', priority: 'Medium', assignedTo: 'Arjun Desai', source: 'Trade Show', value: 55000, expectedClosureDate: '2025-06-01', createdAt: '2025-05-01', lastActivity: '2025-06-01', notes: 'Lost to competitor pricing' },
+]
+
+export const meetings: Meeting[] = [
+  { id: 'M001', clientCode: 'SHD-001', clientName: 'Rajesh Furnishings Pvt Ltd', leadId: 'L001', date: '2025-06-05', time: '11:00', location: 'Client Office, Andheri, Mumbai', type: 'Visit', attendees: ['Arjun Desai', 'Rajesh Mehta'], discussionPoints: ['300TC vs 400TC pricing', 'MOQ for Summer collection', 'Packaging preference - gift box vs poly bag', 'Payment terms 30/60 days'], actionItems: ['Send revised price list by 7 Jun', 'Share fabric samples by courier', 'Confirm delivery timeline'], nextFollowUpDate: '2025-06-10', outcome: 'Positive. Client wants formal quotation.', createdBy: 'Arjun Desai' },
+  { id: 'M002', clientCode: 'SHD-003', clientName: 'HomeCraft Interiors', leadId: 'L002', date: '2025-06-06', time: '15:30', location: 'Video Call', type: 'Video', attendees: ['Priti Shah', 'Amit Patel'], discussionPoints: ['Bulk discount structure above 500 pcs', 'Custom embroidery options', 'Lead time for customised orders', 'Exclusivity in Ahmedabad market'], actionItems: ['Prepare discount slab sheet', 'Check embroidery availability with production'], nextFollowUpDate: '2025-06-09', outcome: 'Negotiation in progress. 10% discount discussed.', createdBy: 'Priti Shah' },
+  { id: 'M003', clientCode: 'SHD-005', clientName: 'Modern Nest', leadId: 'L003', date: '2025-06-03', time: '10:00', location: 'Shreeji Showroom, Bhilad', type: 'Visit', attendees: ['Arjun Desai', 'Vikram Singh', 'Rohan (Operations)'], discussionPoints: ['Q3 bath linen requirements', 'Color palette for new season', 'Stocking strategy for Bangalore warehouse'], actionItems: ['Confirm dispatch date', 'Share packing list'], nextFollowUpDate: '2025-06-15', outcome: 'Order finalised. PO received.', createdBy: 'Arjun Desai' },
+  { id: 'M004', clientCode: 'SHD-002', clientName: 'Comfort Home Store', leadId: 'L004', date: '2025-06-07', time: '12:00', location: 'Phone Call', type: 'Call', attendees: ['Rahul Verma', 'Priya Sharma'], discussionPoints: ['Catalogue review feedback', 'Preferred cushion sizes', 'Budget range'], actionItems: ['WhatsApp images of top 10 designs', 'Prepare sample set'], nextFollowUpDate: '2025-06-12', outcome: 'Interested. Wants samples before order.', createdBy: 'Rahul Verma' },
+]
+
+export const quotations: Quotation[] = [
+  { id: 'Q001', quoteNumber: 'QT-2025-041', clientCode: 'SHD-001', clientName: 'Rajesh Furnishings Pvt Ltd', leadId: 'L001', items: [{ id: 'i1', product: 'Cotton Bedsheet 300TC King', sku: 'BS-300-KG', quantity: 200, unit: 'Set', unitPrice: 480, total: 96000 }, { id: 'i2', product: 'Cotton Pillow Cover 300TC', sku: 'PC-300-STD', quantity: 400, unit: 'Pcs', unitPrice: 85, total: 34000 }], total: 130000, discount: 5000, finalAmount: 125000, status: 'Sent', validUntil: '2025-06-25', createdAt: '2025-06-06', notes: 'Includes transport to Mumbai depot' },
+  { id: 'Q002', quoteNumber: 'QT-2025-042', clientCode: 'SHD-003', clientName: 'HomeCraft Interiors', leadId: 'L002', items: [{ id: 'i3', product: 'Premium Sheer Curtain 7ft', sku: 'CT-SHR-7FT', quantity: 150, unit: 'Pcs', unitPrice: 550, total: 82500 }], total: 82500, discount: 7500, finalAmount: 75000, status: 'Draft', validUntil: '2025-06-30', createdAt: '2025-06-07', notes: 'Revised with 10% discount on 150+ qty' },
+  { id: 'Q003', quoteNumber: 'QT-2025-039', clientCode: 'SHD-005', clientName: 'Modern Nest', leadId: 'L003', items: [{ id: 'i4', product: 'Bath Towel 500GSM Large', sku: 'BT-500-LG', quantity: 500, unit: 'Pcs', unitPrice: 380, total: 190000 }, { id: 'i5', product: 'Hand Towel 400GSM', sku: 'HT-400-SM', quantity: 500, unit: 'Pcs', unitPrice: 160, total: 80000 }], total: 270000, discount: 50000, finalAmount: 220000, status: 'Accepted', validUntil: '2025-06-10', createdAt: '2025-06-01', notes: '' },
+]
+
+export const orders: Order[] = [
+  { id: 'O001', orderNumber: 'ORD-2025-018', clientCode: 'SHD-005', clientName: 'Modern Nest', quotationId: 'Q003', amount: 220000, status: 'Processing', orderDate: '2025-06-03', expectedDelivery: '2025-06-18', assignedTo: 'Arjun Desai' },
+  { id: 'O002', orderNumber: 'ORD-2025-015', clientCode: 'SHD-001', clientName: 'Rajesh Furnishings Pvt Ltd', quotationId: 'Q001', amount: 98000, status: 'Delivered', orderDate: '2025-05-20', expectedDelivery: '2025-06-01', assignedTo: 'Arjun Desai' },
+  { id: 'O003', orderNumber: 'ORD-2025-010', clientCode: 'SHD-003', clientName: 'HomeCraft Interiors', quotationId: 'Q002', amount: 45000, status: 'Delivered', orderDate: '2025-05-10', expectedDelivery: '2025-05-20', assignedTo: 'Priti Shah' },
+]
+
+export const salesReps: SalesRep[] = [
+  { id: 'R1', name: 'Arjun Desai', email: 'arjun@shreeji.in', phone: '9876500001', region: 'West & South', avatar: 'AD', leadsOpen: 8, meetingsThisMonth: 14, quotationsSent: 6, revenueClosedThisMonth: 345000, targetThisMonth: 400000 },
+  { id: 'R2', name: 'Priti Shah', email: 'priti@shreeji.in', phone: '9876500002', region: 'Gujarat', avatar: 'PS', leadsOpen: 5, meetingsThisMonth: 9, quotationsSent: 4, revenueClosedThisMonth: 125000, targetThisMonth: 200000 },
+  { id: 'R3', name: 'Rahul Verma', email: 'rahul@shreeji.in', phone: '9876500003', region: 'North & East', avatar: 'RV', leadsOpen: 4, meetingsThisMonth: 7, quotationsSent: 3, revenueClosedThisMonth: 88000, targetThisMonth: 150000 },
+]
+
+export const followUps: FollowUp[] = [
+  { id: 'F001', clientCode: 'SHD-001', clientName: 'Rajesh Furnishings Pvt Ltd', dueDate: '2025-06-10', type: 'Call', notes: 'Follow up on quotation QT-2025-041 acceptance', assignedTo: 'Arjun Desai', priority: 'High', linkedLeadId: 'L001' },
+  { id: 'F002', clientCode: 'SHD-003', clientName: 'HomeCraft Interiors', dueDate: '2025-06-09', type: 'WhatsApp', notes: 'Send revised discount sheet', assignedTo: 'Priti Shah', priority: 'High', linkedLeadId: 'L002' },
+  { id: 'F003', clientCode: 'SHD-002', clientName: 'Comfort Home Store', dueDate: '2025-06-12', type: 'Visit', notes: 'Deliver cushion samples, close the order', assignedTo: 'Rahul Verma', priority: 'Medium', linkedLeadId: 'L004' },
+  { id: 'F004', clientCode: 'SHD-006', clientName: 'Decor Palace', dueDate: '2025-06-14', type: 'Visit', notes: 'First demo visit - full range presentation', assignedTo: 'Priti Shah', priority: 'Low', linkedLeadId: 'L005' },
+  { id: 'F005', clientCode: 'SHD-004', clientName: 'Elegant Living Co.', dueDate: '2025-06-11', type: 'Email', notes: 'Send updated catalogue with table linen section', assignedTo: 'Rahul Verma', priority: 'Low', linkedLeadId: 'L006' },
+]
